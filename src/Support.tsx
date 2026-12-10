@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "./i18n";
 import { Icon } from "./icons";
 import { evt } from "./analytics";
-import { shouldNudge, parseState, type SupState } from "./supportRule";
+import { shouldNudge, parseState, tomorrow, GAP_DAYS, DAY, type SupState } from "./supportRule";
 
 // Đóng góp tự nguyện cho ProFind. Không gắn với tính năng nào, không đăng nhập, không lưu gì ở máy chủ.
 // Tài khoản nhận dùng chung với các ứng dụng khác của ISA (ISA Calculator, ISA Dictionary).
@@ -91,11 +91,11 @@ export function SupportHost({ route }: { route: string }) {
     const h = setTimeout(() => { // chờ người dùng đã dùng một lúc, và không chen vào hộp thoại khác
       if (document.visibilityState !== "visible" || document.querySelector('[aria-modal="true"]')) return;
       const s = read(); if (!shouldNudge(s, rvOf(), Date.now())) return;
-      write({ ...s, shown: s.shown + 1, last: Date.now() }); evt("support_nudge"); setNudge(true);
+      const n = Date.now(); write({ ...s, shown: s.shown + 1, last: n, next: n + GAP_DAYS * DAY }); evt("support_nudge"); setNudge(true);
     }, 45000);
     return () => clearTimeout(h);
   }, [quiet, open, nudge, route]);
-  const later = () => { evt("support_nudge_later"); setNudge(false); };
+  const later = () => { evt("support_nudge_later"); write({ ...read(), next: tomorrow(Date.now()) }); setNudge(false); }; // "Để sau": ngày hôm sau nhắc lại
   const never = () => { evt("support_nudge_never"); write({ ...read(), off: true }); setNudge(false); };
   return (<>
     {nudge && !open && (
