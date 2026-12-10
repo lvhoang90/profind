@@ -3,6 +3,7 @@ import { Icon } from "./icons";
 import { useAccount, api } from "./accountStore";
 import { ecoUrl, evt, type App } from "./analytics";
 import type { Data } from "./types";
+import { openSupport } from "./Support";
 
 
 /** Liên kết sang hệ sinh thái ISA: ghi sự kiện ẩn danh go_<đích>_<vị trí> và, nếu đã đăng nhập, lượt của người dùng. */
@@ -34,6 +35,7 @@ export function Footer({ data: _data }: { data: Data | null }) {
               <a href="mailto:vienisavietnam@gmail.com">vienisavietnam@gmail.com</a>
               <a href="https://zalo.me/0932956067" target="_blank" rel="noopener noreferrer">Zalo +84 932 956 067</a>
             </section>
+            <button type="button" className="sf-sup" onClick={() => openSupport("footer")}>{t("supFoot")}</button>
           </div>
           {groups.map(([hid, hk, items]) => (
             <nav key={hid} aria-labelledby={hid}>

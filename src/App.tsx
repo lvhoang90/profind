@@ -29,6 +29,7 @@ import { useWos, wosLabel } from "./wosIndex";
 import { useScopus, scopusStatus } from "./scopusIndex";
 import { AvatarFrame } from "./Frame";
 import { VisitChip } from "./VisitChip";
+import { SupportHost } from "./Support";
 import { provName } from "./provinces";
 import { fetchDetail } from "./authorDetail";
 import { fetchWorks } from "./worksShard";
@@ -167,6 +168,7 @@ function AppInner() {
       </main>
       <Footer data={data} />
       <VisitChip />
+      <SupportHost route={kind} />
     </Ctx.Provider>
   );
 }
