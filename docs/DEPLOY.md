@@ -76,3 +76,9 @@ Giới hạn cần để ý: Vercel giới hạn số tệp mỗi lần triển 
 | Email đính chính không tới | `CORRECTION_FROM` dùng tên miền chưa xác minh ở Resend; bỏ trống biến này (gửi từ onboarding@resend.dev về email chủ tài khoản) hoặc xác minh isavn.edu.vn ở resend.com/domains. |
 | Domains báo "Invalid Configuration" | Bản ghi CNAME `profind` chưa đúng/chưa lan truyền; kiểm tra bằng `nslookup profind.isavn.edu.vn`. |
 | Triển khai báo quá nhiều tệp | Vượt giới hạn tệp tĩnh; gộp tệp công trình theo đơn vị hoặc dùng Vercel Blob. |
+
+## 5. Báo Bing và các công cụ tìm kiếm khác (IndexNow)
+- Khóa riêng của ProFind: tệp `public/88350a8c05c50af866f86e817996d22f.txt` (nội dung đúng bằng khóa, công khai theo giao thức). Mỗi host một khóa, không dùng chung.
+- Gửi: POST JSON tới `https://api.indexnow.org/indexnow` với `{"host":"profind.isavn.edu.vn","key":"88350a8c05c50af866f86e817996d22f","keyLocation":"https://profind.isavn.edu.vn/88350a8c05c50af866f86e817996d22f.txt","urlList":[...]}`, `Content-Type: application/json; charset=utf-8`, danh sách lấy từ `https://profind.isavn.edu.vn/sitemap.xml` (tối đa 10.000 URL mỗi lần). 200 hoặc 202 là được nhận; 403 lần đầu thì đợi khoảng 20 giây rồi gửi lại.
+- IndexNow chuyển cho Bing, Yandex, Naver, Seznam, Yep. Google và Cốc Cốc không nhận: gửi sitemap trong Google Search Console.
+- Nhật ký gửi: 
