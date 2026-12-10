@@ -29,7 +29,7 @@ function parseUa(ua) {
   return { device, browser };
 }
 // Sự kiện: hành động tiêu biểu trong ProFind, lời mời đăng ký, và các điểm chạm sang hệ sinh thái ISA (go_<đích>_<vị trí>).
-const EVENTS = new Set(["search", "filter", "author_view", "work_open", "csv", "save_gate", "save_author", "save_search", "reg_open", "reg_start", "reg_done", "login_done", "theme", "lang", "corr_open", "corr_sent", "banner_show", "nudge_show", "nudge_click", "account_open", "eco_show"]);
+const EVENTS = new Set(["search", "filter", "author_view", "work_open", "csv", "save_gate", "save_author", "save_search", "reg_open", "reg_start", "reg_done", "login_done", "theme", "lang", "corr_open", "corr_sent", "banner_show", "nudge_show", "nudge_click", "account_open", "eco_show", "support_open", "support_nudge", "support_nudge_open", "support_nudge_later", "support_nudge_never", "support_paid"]);
 const GO_RE = /^go_(edufind|ami|may)_(footer|ecosystem|author|work|account|empty|header|nudge|welcome)$/;
 const okEvent = (e) => EVENTS.has(e) || GO_RE.test(e);
 
