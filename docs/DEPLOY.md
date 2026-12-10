@@ -81,4 +81,4 @@ Giới hạn cần để ý: Vercel giới hạn số tệp mỗi lần triển 
 - Khóa riêng của ProFind: tệp `public/88350a8c05c50af866f86e817996d22f.txt` (nội dung đúng bằng khóa, công khai theo giao thức). Mỗi host một khóa, không dùng chung.
 - Gửi: POST JSON tới `https://api.indexnow.org/indexnow` với `{"host":"profind.isavn.edu.vn","key":"88350a8c05c50af866f86e817996d22f","keyLocation":"https://profind.isavn.edu.vn/88350a8c05c50af866f86e817996d22f.txt","urlList":[...]}`, `Content-Type: application/json; charset=utf-8`, danh sách lấy từ `https://profind.isavn.edu.vn/sitemap.xml` (tối đa 10.000 URL mỗi lần). 200 hoặc 202 là được nhận; 403 lần đầu thì đợi khoảng 20 giây rồi gửi lại.
 - IndexNow chuyển cho Bing, Yandex, Naver, Seznam, Yep. Google và Cốc Cốc không nhận: gửi sitemap trong Google Search Console.
-- Nhật ký gửi: 
+- Nhật ký gửi: 10/12/2026, 673 URL từ sitemap, một lô, IndexNow trả 200 (lần đầu 403 SiteVerificationNotCompleted vì máy chủ chưa kiểm xong tệp khóa, gửi lại sau khoảng 25 giây thì được nhận).
