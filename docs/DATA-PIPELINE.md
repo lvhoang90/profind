@@ -237,3 +237,6 @@ npm run d:add-author -- --id A… --unit ueh --dry-run                          
 - Chỉ áp dụng cho các khai báo từ lần cập nhật này; mục gỡ trước đó không còn dữ liệu để khôi phục (chủ hồ sơ khai lại).
 - Chạy thử: `npx esbuild api/account.js --bundle --format=esm --platform=node --outfile=/tmp/h.mjs && HANDLER=/tmp/h.mjs node test/conf-marks.test.mjs` (và `test/role-decl.test.mjs`).
 
+### Đệm tác giả ghim cũ hoặc thiếu (`scripts/prefetch-pinned.mjs`)
+
+`data/cache/raw-cache.tgz` trong git chỉ có vài tác giả ghim; phiên mới sẽ phải nạp lại hàng chục nghìn tác giả ghim và có thể cạn hạn mức OpenAlex trong ngày. Chạy trước `OPENALEX_API_KEY=... node scripts/prefetch-pinned.mjs --mailto <email> --from 2021` để nạp theo lô (~1.200 credit cho ~16.000 tác giả, cùng định dạng tệp đệm). Lưu ý: nạp lại từ OpenAlex sau nhiều tháng sẽ cho dữ liệu khác bản đang chạy (OpenAlex gộp/tách hồ sơ: lần 12/2026 lệch ~1.800 hồ sơ cũ và ~700 hồ sơ mới). Vì vậy khi chỉ thêm một người, đừng đưa cả bản dựng lại lên web; chỉ ghép hồ sơ mới vào dữ liệu đang chạy (cập nhật `profind.json`, khối công trình, `jn.json`, xếp hạng; rồi chạy `build-top-works`, `build-wsearch`, `npm run build`).
