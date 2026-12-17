@@ -67,3 +67,6 @@ eq((await call("admin-claim-role", { authorId: A, workId: W }, admin)).status, 2
   try { eq((await call("admin-claim-restore", { kind: "cr", authorId: A, workId: W }, admin)).status, 404, "quá 30 ngày không khôi phục được");
     j = await (await call("admin-claims", null, admin, "GET")).json(); eq(j.bin.some((x) => x.workId === W && x.kind === "cr"), false, "quá hạn bị dọn khỏi thùng rác"); } finally { Date.now = real; } }
 console.log(`OK ${ok} kiểm tra`);
+// Lỗi 10/2026: giao diện ghép thêm mã tác giả vào mã công trình ở danh sách chính (mã đã có tiền tố A…-W…) -> A…-A…-W… bị máy chủ từ chối "Mã công trình không hợp lệ".
+{ const { readFileSync } = await import("node:fs"); const src = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  eq(/roleDecl\.ids\.has\(`\$\{a\.id\}-\$\{w\.id\}`\)/.test(src), false, "danh sách chính dùng w.id (đã có tiền tố) cho khai tác giả liên hệ"); }
